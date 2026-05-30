@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TenooFast – Activation de Recharge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lime: #C8F000;
+      --lime-dark: #a8cc00;
+      --bg-dark: #1A1A1A;
+      --bg-card: #242424;
+      --bg-card2: #2C2C2C;
+      --bg-input: #2A2A2A;
+      --text-primary: #FFFFFF;
+      --text-secondary: #AAAAAA;
+      --text-muted: #666;
+      --border: #333;
+      --radius: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #111;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 0 60px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--lime);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg { width: 24px; height: 24px; }
+
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .logo-text span { color: var(--lime); }
+
+    .nav-center {
+      background: var(--lime);
+      color: #111;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      border: none;
+      font-family: 'Syne', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .nav-center:hover { background: var(--lime-dark); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-flag {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-help {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .nav-help:hover { border-color: var(--lime); }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    .hero {
+      background: linear-gradient(135deg, #111 0%, #1e1e1e 100%);
+      padding: 80px 60px 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(200,240,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--lime);
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--lime);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 460px;
+    }
+
+    .hero-cta {
+      background: var(--lime);
+      color: #111;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 15px;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta:hover { background: var(--lime-dark); transform: translateY(-1px); }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .trust-avatars {
+      display: flex;
+    }
+
+    .trust-avatars img,
+    .trust-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-dark);
+      margin-left: -8px;
+      background: #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .trust-avatar:first-child { margin-left: 0; }
+
+    .trust-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .trust-text strong { color: #fff; }
+
+    .trust-stars { color: var(--lime); font-size: 12px; }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-image-frame {
+      width: 340px;
+      height: 380px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-image-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.6) 100%);
+    }
+
+    .hero-phone-illustration {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Phone mockup SVG */
+    .phone-svg {
+      width: 200px;
+      opacity: 0.85;
+    }
+
+    .hero-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 30px;
+    }
+
+    .hero-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .hero-badge-item svg { color: var(--lime); }
+
+    /* ═══════════════════════════════════════════
+       PARTNERS STRIP
+    ═══════════════════════════════════════════ */
+    .partners {
+      background: #111;
+      border-top: 1px solid #1f1f1f;
+      border-bottom: 1px solid #1f1f1f;
+      padding: 28px 60px;
+    }
+
+    .partners-label {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .partners-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .partner-logo {
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #2a2a2a;
+      min-width: 120px;
+    }
+
+    .partner-logo:last-child { border-right: none; }
+
+    .partner-logo span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .amazon-logo { color: #FF9900 !important; }
+    .zalando-logo {
+      background: #FF6900;
+      color: #fff !important;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    .uber-logo { font-size: 22px !important; }
+    .steam-logo { letter-spacing: 1px; }
+    .ps-logo {
+      background: #003087;
+      color: #fff !important;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    /* ═══════════════════════════════════════════
+       HOW IT WORKS
+    ═══════════════════════════════════════════ */
+    .how {
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-size: 13px;
+      color: var(--lime);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 50px;
+      line-height: 1.2;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .step-card:hover { border-color: var(--lime); transform: translateY(-3px); }
+
+    .step-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--bg-card2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .step-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--lime);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--lime);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       ACTIVATION FORM
+    ═══════════════════════════════════════════ */
+    .activation {
+      padding: 60px;
+      background: var(--bg-dark);
+    }
+
+    .activation-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 52px;
+    }
+
+    .form-eyebrow {
+      text-align: center;
+      font-size: 13px;
+      color: var(--lime);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 36px;
+    }
+
+    .form-row {
+      margin-bottom: 20px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: #fff;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus { border-color: var(--lime); }
+    .form-control::placeholder { color: var(--text-muted); }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 10px;
+    }
+
+    .flag-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: #fff;
+      font-size: 13px;
+      padding: 13px 12px;
+      outline: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--lime);
+      color: #111;
+      border: none;
+      padding: 16px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 16px;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .submit-btn:hover { background: var(--lime-dark); transform: translateY(-1px); }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════ */
+    .testimonials {
+      padding: 80px 60px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .testi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      position: relative;
+    }
+
+    .testi-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 14px;
+    }
+
+    .star {
+      width: 14px;
+      height: 14px;
+      fill: var(--lime);
+      stroke: none;
+    }
+
+    .testi-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .testi-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lime);
+    }
+
+    .testi-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .quote-mark {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      font-size: 48px;
+      line-height: 1;
+      color: #333;
+      font-family: Georgia, serif;
+    }
+
+    /* ═══════════════════════════════════════════
+       BESTSELLERS
+    ═══════════════════════════════════════════ */
+    .bestsellers {
+      padding: 60px;
+      background: #111;
+    }
+
+    .bestsellers .section-eyebrow {
+      justify-content: center;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 780px;
+      margin: 48px auto 0;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .product-card:hover { border-color: var(--lime); transform: translateY(-2px); }
+
+    .product-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .pcs-logo { background: #1a1a2e; }
+    .neosurf-logo { background: #e91e8c; }
+    .transcash-logo { background: #fff; }
+    .paysafe-logo { background: #0a2744; }
+
+    .product-info { flex: 1; }
+
+    .product-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+
+    .product-btn {
+      background: var(--lime);
+      color: #111;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 12px;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .product-btn:hover { background: var(--lime-dark); }
+
+    /* ═══════════════════════════════════════════
+       ABOUT / CTA SECTION
+    ═══════════════════════════════════════════ */
+    .about-cta {
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .about-cta h2 {
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .about-cta p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .about-highlight {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--lime);
+      letter-spacing: 1px;
+      margin-top: 6px;
+    }
+
+    /* ═══════════════════════════════════════════
+       NEWSLETTER
+    ═══════════════════════════════════════════ */
+    .newsletter-section {
+      padding: 0 60px 80px;
+    }
+
+    .newsletter-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .newsletter-left h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .newsletter-left p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      padding: 12px 16px;
+      outline: none;
+    }
+
+    .newsletter-input:focus { border-color: var(--lime); }
+    .newsletter-input::placeholder { color: var(--text-muted); }
+
+    .newsletter-btn {
+      background: var(--lime);
+      color: #111;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .newsletter-btn:hover { background: var(--lime-dark); }
+
+    .nl-checks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nl-checks li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .nl-check-icon {
+      width: 18px;
+      height: 18px;
+      background: rgba(200,240,0,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nl-check-icon svg {
+      width: 10px;
+      height: 10px;
+      stroke: var(--lime);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .newsletter-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .rating-box {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .rating-stars {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .rating-score {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .rating-count {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .rating-platform {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer {
+      background: #111;
+      border-top: 1px solid #1f1f1f;
+      padding: 60px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .footer-logo .logo-icon {
+      width: 52px;
+      height: 52px;
+    }
+
+    .footer-logo .logo-text {
+      font-size: 26px;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .footer-nav a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover { color: var(--lime); }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .social-link:hover { border-color: var(--lime); background: rgba(200,240,0,0.08); }
+
+    .social-link svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--text-secondary);
+      transition: fill 0.2s;
+    }
+
+    .social-link:hover svg { fill: var(--lime); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-copy a { color: var(--lime); text-decoration: none; }
+
+    /* ═══════════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-left > * {
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(5) { animation-delay: 0.5s; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .hero { grid-template-columns: 1fr; padding: 50px 20px; }
+      .hero-visual { display: none; }
+      .partners { padding: 20px; }
+      .how { padding: 50px 20px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .activation { padding: 30px 20px; }
+      .activation-inner { padding: 28px 20px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .testimonials { padding: 50px 20px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .bestsellers { padding: 50px 20px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .about-cta { padding: 50px 20px; }
+      .newsletter-section { padding: 0 20px 50px; }
+      .newsletter-box { grid-template-columns: 1fr; gap: 28px; padding: 28px 20px; }
+      footer { padding: 40px 20px; }
+      .footer-nav { flex-wrap: wrap; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════ NAVBAR ══════════════════════ -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <span class="logo-text">Tenoo<span>Fast</span></span>
+    </a>
+
+    <button class="nav-center" onclick="document.getElementById('activation').scrollIntoView({behavior:'smooth'})">
+      Activer ma recharge
+    </button>
+
+    <div class="nav-right">
+      <button class="nav-flag">🇫🇷 Fr</button>
+      <button class="nav-help">Aide</button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════ HERO ══════════════════════ -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">✦ Sites activation #1</div>
+      <h1>La meilleure plateforme pour l'activation de vos recharge</h1>
+      <p class="hero-subtitle">Profitez d'une activation totalement sécurisée pour garantir la réussite de vos tentatives d'activation.</p>
+      <button class="hero-cta" onclick="document.getElementById('activation').scrollIntoView({behavior:'smooth'})">
+        Activer ma recharge
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <div class="trust-avatar" style="background:#e67e22">A</div>
+          <div class="trust-avatar" style="background:#2980b9">B</div>
+          <div class="trust-avatar" style="background:#27ae60">C</div>
+          <div class="trust-avatar" style="background:#8e44ad">D</div>
+        </div>
+        <div class="trust-text">
+          <div class="trust-stars">★★★★★</div>
+          <div>Tous vos clients <strong>satisfaits</strong></div>
+        </div>
+      </div>
+      <div class="hero-badges-row">
+        <div class="hero-badge-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Certifié
+        </div>
+        <div class="hero-badge-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          Sécurisé
+        </div>
+        <div class="hero-badge-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          Rapide
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-frame">
+        <svg class="phone-svg" viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Phone body -->
+          <rect x="40" y="20" width="120" height="280" rx="20" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="2"/>
+          <rect x="48" y="40" width="104" height="200" rx="8" fill="#1a1a1a"/>
+          <!-- Screen content -->
+          <rect x="56" y="50" width="88" height="12" rx="4" fill="#333"/>
+          <rect x="56" y="70" width="60" height="8" rx="3" fill="#C8F000" opacity="0.8"/>
+          <rect x="56" y="86" width="88" height="6" rx="3" fill="#333"/>
+          <rect x="56" y="98" width="72" height="6" rx="3" fill="#333"/>
+          <rect x="56" y="116" width="88" height="28" rx="6" fill="#C8F000" opacity="0.15"/>
+          <rect x="62" y="124" width="60" height="8" rx="3" fill="#C8F000" opacity="0.6"/>
+          <rect x="56" y="156" width="40" height="20" rx="6" fill="#252525"/>
+          <rect x="104" y="156" width="40" height="20" rx="6" fill="#252525"/>
+          <rect x="56" y="184" width="88" height="20" rx="6" fill="#C8F000" opacity="0.9"/>
+          <rect x="56" y="212" width="88" height="16" rx="4" fill="#252525"/>
+          <!-- Home indicator -->
+          <rect x="80" y="300" width="40" height="4" rx="2" fill="#333"/>
+          <!-- Notch -->
+          <rect x="70" y="26" width="60" height="8" rx="4" fill="#111"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ PARTNERS ══════════════════════ -->
+  <section class="partners">
+    <p class="partners-label">Ils nous ont fait confiance</p>
+    <div class="partners-logos">
+      <div class="partner-logo">
+        <span style="color:#FF9900; font-family:'Syne',sans-serif; font-weight:800; font-size:20px;">amazon</span>
+      </div>
+      <div class="partner-logo">
+        <span style="background:#FF6900; color:#fff; padding:5px 12px; border-radius:4px; font-family:'Syne',sans-serif; font-weight:800; font-size:16px;">zalando</span>
+      </div>
+      <div class="partner-logo">
+        <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:22px; color:#fff;">Uber</span>
+      </div>
+      <div class="partner-logo">
+        <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:16px; letter-spacing:2px; color:#fff;">STEAM</span>
+      </div>
+      <div class="partner-logo" style="border-right:none">
+        <span style="background:#003087; color:#fff; padding:6px 14px; border-radius:6px; font-family:'Syne',sans-serif; font-weight:800; font-size:14px;">PlayStation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ HOW IT WORKS ══════════════════════ -->
+  <section class="how">
+    <div class="section-eyebrow">⚡ Comment ça marche ?</div>
+    <h2 class="section-title">Mettez en avant vos<br>3 principaux bénéfices</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <p class="step-title">Étape 1 :</p>
+        <p class="step-desc">Indiquez votre code dans le champ prévu à cet effet pour lancer la procédure d'activation.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63 19.79 19.79 0 01.22 4.18 2 2 0 012.18 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.48 6.48l1.27-1.52a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <p class="step-title">Étape 2 :</p>
+        <p class="step-desc">Cliquez sur "Activez" en un clic notre système vérifie votre recharge pour vous confirmer l'authenticité.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <p class="step-title">Étape 3 :</p>
+        <p class="step-desc">Obtenez instantanément la confirmation en quelques secondes, vous recevez un résultat clair.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ ACTIVATION FORM ══════════════════════ -->
+  <section class="activation" id="activation">
+    <div class="activation-inner">
+      <div class="form-eyebrow">⚡ Activation</div>
+
+      <div class="form-row">
+        <label class="form-label">Nom et Prénom</label>
+        <input type="text" class="form-control" placeholder="Votre nom complet" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" placeholder="votre@email.com" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Numéro</label>
+        <div class="phone-row">
+          <select class="form-control flag-select form-select">
+            <option value="fr">🇫🇷 Fr</option>
+            <option value="be">🇧🇪 Be</option>
+            <option value="ch">🇨🇭 Ch</option>
+            <option value="de">🇩🇪 De</option>
+          </select>
+          <input type="tel" class="form-control" placeholder="+33" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label class="form-label">Type de recharge</label>
+          <select class="form-control form-select">
+            <option value="">Sélectionner...</option>
+            <option>PCS</option>
+            <option>Neosurf</option>
+            <option>Transcash</option>
+            <option>Paysafecard</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Nombre de recharge</label>
+          <input type="number" class="form-control" placeholder="1" min="1" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label class="form-label">Code de la recharge</label>
+          <input type="text" class="form-control" placeholder="XXXX-XXXX-XXXX" />
+        </div>
+        <div>
+          <label class="form-label">Montant de la recharge</label>
+          <input type="text" class="form-control" placeholder="100€" />
+        </div>
+      </div>
+
+      <button class="submit-btn">Activer ma recharge</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ TESTIMONIALS ══════════════════════ -->
+  <section class="testimonials">
+    <div style="text-align:center">
+      <div class="section-eyebrow" style="justify-content:center">💬 Témoignages</div>
+      <h2 class="section-title">Ce que disent nos clients</h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+        </div>
+        <p class="testi-text">Service impeccable ! J'ai utilisé TenooFast pour activer ma carte PCS et tout s'est passé en quelques secondes. Le site est simple et très efficace. Je recommande à 100%.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <span class="testi-name">Marc D.</span>
+        </div>
+        <div class="quote-mark">"</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+        </div>
+        <p class="testi-text">J'avais des doutes au départ, mais TenooFast m'a convaincu. Très bon service, j'ai pu tester ma version (5) ! Le site est super bien fait. La fonctionnalité est géniale !</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <span class="testi-name">Sophie L.</span>
+        </div>
+        <div class="quote-mark">"</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20,20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+        </div>
+        <p class="testi-text">Tous les messages reçus bénéficient et je suis très heureux, c'est très bénéfique, ça m'a aidé, je vais plus plus faire des achats de ce site. Je le recommande à 100%.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">K</div>
+          <span class="testi-name">Karim B.</span>
+        </div>
+        <div class="quote-mark">"</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════ BESTSELLERS ══════════════════════ -->
+  <section class="bestsellers">
+    <div class="section-eyebrow">🔥 Meilleures ventes</div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-logo pcs-logo">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <rect width="56" height="56" rx="12" fill="#1a1a2e"/>
+            <text x="50%" y="58%" text-anchor="middle" fill="#fff" font-family="Syne,sans-serif" font-weight="800" font-size="18">PCS</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <p class="product-name">Recharge PCS</p>
+          <p class="product-price">100€</p>
+          <button class="product-btn">Activer ma recharge</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-logo neosurf-logo">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <rect width="56" height="56" rx="12" fill="#e91e8c"/>
+            <text x="50%" y="58%" text-anchor="middle" fill="#fff" font-family="Syne,sans-serif" font-weight="800" font-size="11">Neosurf</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <p class="product-name">Recharge Neosurf</p>
+          <p class="product-price">50€</p>
+          <button class="product-btn">Activer ma recharge</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-logo transcash-logo">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <rect width="56" height="56" rx="12" fill="#fff"/>
+            <text x="50%" y="58%" text-anchor="middle" fill="#e30613" font-family="Syne,sans-serif" font-weight="800" font-size="9">Transcash</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <p class="product-name">Recharge Transcash</p>
+          <p class="product-price">50€</p>
+          <button class="product-btn">Activer ma recharge</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-logo paysafe-logo">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <rect width="56" height="56" rx="12" fill="#0a2744"/>
+            <text x="50%" y="58%" text-anchor="middle" fill="#00aaff" font-family="Syne,sans-serif" font-weight="800" font-size="8">paysafecard</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <p class="product-name">Recharge PaysafeCard</p>
+          <p class="product-price">100€</p>
+          <button class="product-btn">Activer ma recharge</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════ ABOUT CTA ══════════════════════ -->
+  <section class="about-cta">
+    <div class="section-eyebrow" style="justify-content:center">❓ C'est quoi TenooFast ?</div>
+    <h2>Votre destination 100% SÛRE pour toutes les solutions prépayées digitales</h2>
+    <p class="about-highlight">FACILE, RAPIDE & SÉCURISÉ !</p>
+  </section>
+
+  <!-- ══════════════════════ NEWSLETTER ══════════════════════ -->
+  <section class="newsletter-section">
+    <div class="newsletter-box">
+      <div class="newsletter-left">
+        <h3>Restez informé</h3>
+        <p>Recevez les meilleures offres et nouveautés directement dans votre boîte mail. Pas de spam, uniquement du contenu utile.</p>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Votre adresse email" />
+          <button class="newsletter-btn">S'inscrire</button>
+        </div>
+        <br>
+        <ul class="nl-checks">
+          <li>
+            <div class="nl-check-icon"><svg viewBox="0 0 10 8"><polyline points="1,4 3.5,6.5 9,1"/></svg></div>
+            Offres exclusives chaque semaine
+          </li>
+          <li>
+            <div class="nl-check-icon"><svg viewBox="0 0 10 8"><polyline points="1,4 3.5,6.5 9,1"/></svg></div>
+            Alertes de disponibilité en temps réel
+          </li>
+        </ul>
+      </div>
+      <div class="newsletter-right">
+        <div class="rating-box">
+          <div class="rating-stars">
+            <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+            <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+            <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+            <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+            <svg class="star" viewBox="0 0 20 20"><polygon points="10,1 12.9,7 20,7.6 14.5,12.4 16.2,19 10,15.4 3.8,19 5.5,12.4 0,7.6 7.1,7"/></svg>
+          </div>
+          <div class="rating-score">4.9</div>
+          <div class="rating-platform">Note sur Trustpilot</div>
+          <div class="rating-count">+2 400 avis clients</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ FOOTER ══════════════════════ -->
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" style="width:26px;height:26px">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <span class="logo-text" style="font-size:24px">Tenoo<span>Fast</span></span>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="#">Accueil</a>
+      <a href="#">Comment ça marche</a>
+      <a href="#activation">Activation</a>
+      <a href="#">Témoignages</a>
+    </nav>
+
+    <div class="footer-socials">
+      <!-- Facebook -->
+      <a class="social-link" href="#" title="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a class="social-link" href="#" title="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--text-secondary)" stroke-width="2"/></svg>
+      </a>
+      <!-- Twitter/X -->
+      <a class="social-link" href="#" title="Twitter">
+        <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+      </a>
+      <!-- YouTube -->
+      <a class="social-link" href="#" title="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--bg-dark)"/></svg>
+      </a>
+    </div>
+
+    <p class="footer-copy">© 2024 <a href="#">TenooFast</a> · Votre plateforme de recharge</p>
+  </footer>
+
+</body>
+</html>
